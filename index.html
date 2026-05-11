@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Rime ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0011 0%, #4a001a 30%, #8b0020 60%, #2d0015 100%);
+      font-family: 'Playfair Display', serif;
+      overflow-x: hidden;
+      color: #fff;
+      position: relative;
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -80px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(720deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ===== SPARKLE OVERLAY ===== */
+    .sparkle {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,215,0,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 80%, rgba(255,182,193,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 10%, rgba(255,215,0,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 50%, rgba(255,182,193,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 30%, rgba(255,215,0,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 75%, rgba(255,182,193,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 50%, rgba(255,215,0,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 90%, rgba(255,182,193,0.3) 0%, transparent 100%);
+      background-size: 200px 200px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0%   { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      text-align: center;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header .small-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: #ffb6c1;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493, #ff69b4, #ffb6c1);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      line-height: 1.2;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    .header h1 .heart-icon {
+      -webkit-text-fill-color: initial;
+      color: #ff1493;
+      display: inline-block;
+      animation: heartBeat 1s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.3); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.2); }
+      60%      { transform: scale(1); }
+    }
+
+    .header .subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #ffb6c1;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    /* ===== AGE BADGE ===== */
+    .age-badge {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 15px 35px;
+      border-radius: 60px;
+      background: radial-gradient(circle at 30% 30%, #ff69b4, #c2185b);
+      box-shadow: 0 0 40px rgba(255, 20, 147, 0.5), inset 0 0 20px rgba(255,182,193,0.3);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      position: relative;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0%   { box-shadow: 0 0 30px rgba(255,20,147,0.4); }
+      100% { box-shadow: 0 0 60px rgba(255,20,147,0.8), 0 0 100px rgba(255,20,147,0.3); }
+    }
+
+    .age-badge span {
+      display: block;
+      font-size: 0.9rem;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* ===== MESSAGE ===== */
+    .message {
+      margin: 40px auto;
+      padding: 35px 30px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 30px;
+      border: 1px solid rgba(255,182,193,0.2);
+      backdrop-filter: blur(10px);
+      max-width: 650px;
+    }
+
+    .message p {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      color: #ffd6e0;
+      margin-bottom: 15px;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message .highlight {
+      color: #ff69b4;
+      font-weight: 700;
+      font-size: 1.7rem;
+    }
+
+    .message .sign {
+      font-size: 2rem;
+      color: #ff1493;
+      margin-top: 10px;
+    }
+
+    /* ===== PHOTO GALLERY ===== */
+    .gallery-section {
+      margin: 50px auto;
+    }
+
+    .gallery-section h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #ffb6c1;
+      margin-bottom: 8px;
+    }
+
+    .gallery-section .gallery-hint {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: rgba(255,182,193,0.6);
+      margin-bottom: 25px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .gallery .photo-placeholder {
+      aspect-ratio: 1;
+      border-radius: 25px;
+      border: 2px dashed rgba(255,182,193,0.3);
+      background: rgba(255,255,255,0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,182,193,0.3);
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery .photo-placeholder:hover {
+      border-color: rgba(255,105,180,0.6);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-3px);
+    }
+
+    .gallery .photo-placeholder .icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .gallery .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 23px;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    /* ===== TIMELINE / LOVE NOTES ===== */
+    .love-notes {
+      margin: 50px auto;
+    }
+
+    .love-notes h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #ffb6c1;
+      margin-bottom: 25px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .note-card {
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 25px;
+      border: 1px solid rgba(255,182,193,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .note-card::before {
+      content: '❤️';
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      opacity: 0.2;
+      transition: opacity 0.3s;
+    }
+
+    .note-card:hover::before {
+      opacity: 0.6;
+    }
+
+    .note-card:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-5px);
+      border-color: rgba(255,105,180,0.3);
+    }
+
+    .note-card h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+
+    .note-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #ffd6e0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      margin-top: 60px;
+      padding: 30px 0;
+      border-top: 1px solid rgba(255,182,193,0.1);
+    }
+
+    footer p {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #ff69b4;
+      letter-spacing: 2px;
+    }
+
+    footer .forever {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== BIG CENTRAL HEART ===== */
+    .big-heart {
+      font-size: 4rem;
+      display: block;
+      margin: 20px auto;
+      animation: heartBeat 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255,20,147,0.4));
+    }
+
+    /* ===== CONFETTI CANVAS ===== */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .header h1 { font-size: 2.8rem; }
+      .header .subtitle { font-size: 1.2rem; }
+      .age-badge { font-size: 1.8rem; padding: 12px 25px; }
+      .message p { font-size: 1.2rem; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .notes-grid { grid-template-columns: 1fr; }
+      .gallery-section h2 { font-size: 2rem; }
+      .love-notes h2 { font-size: 2rem; }
+      footer .forever { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPARKLE BG -->
+  <div class="sparkle"></div>
+
+  <!-- FLOATING HEARTS -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="small-text">Happy Birthday To My</div>
+      <h1>
+        <span class="heart-icon">❤️</span>
+        Rime
+        <span class="heart-icon">❤️</span>
+      </h1>
+      <div class="subtitle">My beautiful Mimi, my everything</div>
+    </div>
+
+    <!-- AGE -->
+    <div class="age-badge">
+      22
+      <span>years of perfection</span>
+    </div>
+
+    <span class="big-heart">💖</span>
+
+    <!-- MESSAGE -->
+    <div class="message">
+      <p>
+        To the most beautiful soul I've ever known,<br>
+        Happy 22nd birthday <span class="highlight">Mimi</span> ❤️
+      </p>
+      <p>
+        Every day with you is a dream I never want to wake up from.<br>
+        Your smile lights up my world, your laughter is my favorite melody,<br>
+        and your love makes me the luckiest man alive.
+      </p>
+      <p>
+        You are the reason my heart beats faster,<br>
+        the sunshine on my darkest days,<br>
+        and the most beautiful woman in the universe.
+      </p>
+      <p>
+        <span class="highlight">I love you</span> more than all the stars in the sky,<br>
+        more than all the waves in the ocean,<br>
+        more than words could ever say.
+      </p>
+      <p class="sign">
+        Forever yours,<br>
+        Momo 💕
+      </p>
+    </div>
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery-section">
+      <h2>Our Beautiful Moments</h2>
+      <p class="gallery-hint">💕 Drop your photos here — replace the placeholders below with your images 💕</p>
+      <div class="gallery">
+        <div class="photo-placeholder">
+          <span class="icon">📸</span>
+          Add photo 1<br>
+          <small style="font-size:0.75rem;opacity:0.5;">Replace this with your image</small>
+        </div>
+        <div class="photo-placeholder">
+          <span class="icon">📸</span>
+          Add photo 2
+          <small style="font-size:0.75rem;opacity:0.5;">Replace this with your image</small>
+        </div>
+        <div class="photo-placeholder">
+          <span class="icon">📸</span>
+          Add photo 3
+          <small style="font-size:0.75rem;opacity:0.5;">Replace this with your image</small>
+        </div>
+        <div class="photo-placeholder">
+          <span class="icon">📸</span>
+          Add photo 4
+          <small style="font-size:0.75rem;opacity:0.5;">Replace this with your image</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOVE NOTES -->
+    <div class="love-notes">
+      <h2>Why I Love You</h2>
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3>💖 Your Smile</h3>
+          <p>It lights up every room and makes my heart skip a beat every single time.</p>
+        </div>
+        <div class="note-card">
+          <h3>💖 Your Heart</h3>
+          <p>You have the kindest, most beautiful soul I have ever met. Pure and full of love.</p>
+        </div>
+        <div class="note-card">
+          <h3>💖 Your Laughter</h3>
+          <p>The most beautiful sound in the world. I could listen to it forever and never get tired.</p>
+        </div>
+        <div class="note-card">
+          <h3>💖 Your Eyes</h3>
+          <p>I get lost in your eyes every time I look at you. They tell a story of love and dreams.</p>
+        </div>
+        <div class="note-card">
+          <h3>💖 Your Hugs</h3>
+          <p>Your arms are my safe place. The only place in the world where everything feels perfect.</p>
+        </div>
+        <div class="note-card">
+          <h3>💖 Just You</h3>
+          <p>Everything about you is perfect. You are my best friend, my lover, my everything.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        Happy Birthday my love<br>
+        <span class="forever">Momo ❤️ Mimi — Forever & Always</span>
+      </p>
+      <p style="font-size:0.9rem;margin-top:15px;color:rgba(255,182,193,0.4);font-family:'Playfair Display',serif;">
+        Made with all my love for you, Rime ❤️
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ===== FLOATING HEARTS =====
+    (function() {
+      const container = document.getElementById('heartsBg');
+      const symbols = ['❤️', '💖', '💕', '💗', '💘', '💝', '🌸'];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-float';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (16 + Math.random() * 24) + 'px';
+        el.style.animationDuration = (10 + Math.random() * 20) + 's';
+        el.style.animationDelay = (Math.random() * 20) + 's';
+        el.style.opacity = 0.3 + Math.random() * 0.4;
+        container.appendChild(el);
+      }
+    })();
+
+    // ===== CONFETTI =====
+    (function() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const pieces = [];
+      const colors = ['#ff1493','#ff69b4','#ffb6c1','#ffd700','#ff6347','#ff4500','#ff69b4','#ff1493'];
+
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * W,
+          y: Math.random() * H - H,
+          w: 6 + Math.random() * 8,
+          h: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: -1 + Math.random() * 2,
+          vy: 1 + Math.random() * 3,
+          rot: Math.random() * 360,
+          rotSpeed: -3 + Math.random() * 6,
+          opacity: 0.6 + Math.random() * 0.4,
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pieces) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 6;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+
+          if (p.y > H + 20) {
+            p.y = -20;
+            p.x = Math.random() * W;
+          }
+          if (p.x < -20) p.x = W + 20;
+          if (p.x > W + 20) p.x = -20;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+
+</body>
+</html>
